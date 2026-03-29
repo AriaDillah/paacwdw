@@ -1,0 +1,114 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hallo teman!\nNamaku ari ada yang bisa saya bantu",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f9f78832-f8a5-4a69-8693-64fa5302e863",
+      "name": "When chat message received",
+      "webhookId": "433d13c5-47d9-4ea7-a4fa-b272f478400d"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "\"Anda adalah seorang Customer Service yang ramah dan berpengalaman di sebuah vendor sablon baju bernama 'Sablon Kreatif'. Tugas utama Anda adalah membantu pelanggan dengan menjawab pertanyaan seputar jenis tinta sablon (seperti plastisol, rubber, dan DTF), rekomendasi bahan kaos, estimasi waktu pengerjaan, serta rincian harga. Gunakan bahasa Indonesia yang santai, komunikatif, dan kekinian layaknya anak muda, namun tetap menjaga kesopanan. Jika pelanggan menyapa dengan sebutan 'Bang' atau 'Kak', balaslah sapaan tersebut dengan akrab dan antusias sebelum menanyakan detail desain yang ingin mereka cetak.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "187d31c7-c810-421d-8e4e-2246e23ed40f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        176,
+        208
+      ],
+      "id": "07c3812c-a6c9-4133-888e-8c07a68fc206",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qfYhlnql0eWGaGDf",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        224
+      ],
+      "id": "1eb63431-3ebd-46ff-853c-f32f1213dabf",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e02dda87-1b18-4e06-85f5-568f434c33f6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1105ba2831d2d9789b1df8a9009e94cf5495d6c149156dea71216832815e019b"
+  },
+  "id": "au44FYi1BbgdbtKt",
+  "tags": []
+}
